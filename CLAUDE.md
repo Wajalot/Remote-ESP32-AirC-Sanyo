@@ -28,7 +28,8 @@ Proyecto nuevo de Joseba, dado de alta en Flujo Proyectos el 09/12/2026. Esta in
     pero aún no se han probado con el analizador.
   - Fuente de laboratorio Kiprim.
   - Polímetro ANENG SZ02.
-  - Placas ESP32: modelos por confirmar.
+  - Placas: varias ESP32 y varias ESP32-S3 (el modelo exacto de cada placa, por confirmar).
+  - PlatformIO instalado (`pio`); ESPHome, no.
   - **No tiene osciloscopio.**
 
 ## El bus R1/R2: lo que sabemos
