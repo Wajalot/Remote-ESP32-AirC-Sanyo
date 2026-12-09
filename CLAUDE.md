@@ -21,7 +21,8 @@ Proyecto nuevo de Joseba, dado de alta en Flujo Proyectos el 09/12/2026. Esta in
 - **Manual de servicio:** [manual/SM830161_Sanyo_manual-servicio.pdf](manual/SM830161_Sanyo_manual-servicio.pdf).
   Las páginas clave están en `manual/paginas/`, con el número de página del PDF en el nombre del fichero.
   **El PDF no va a git** (está en `.gitignore`): el repositorio es público y el manual tiene copyright de Sanyo.
-  Solo existe en esta carpeta; las páginas en PNG sí están en el repositorio.
+  Hay una copia en Nextcloud: `~/nc.ibarra.eu/Trabajo/Proyectos/Remote-ESP32-AirC-Sanyo/manual/`. Las páginas en
+  PNG sí están en el repositorio.
 - **Herramientas de Joseba:**
   - Analizador lógico, un clon de Saleae de 24 MHz y 8 canales. PulseView y el firmware `fx2lafw` están instalados,
     pero aún no se han probado con el analizador.
