@@ -28,7 +28,11 @@ Proyecto nuevo de Joseba, dado de alta en Flujo Proyectos el 09/12/2026. Esta in
     pero aún no se han probado con el analizador.
   - Fuente de laboratorio Kiprim.
   - Polímetro ANENG SZ02.
-  - Placas: varias ESP32 y varias ESP32-S3 (el modelo exacto de cada placa, por confirmar).
+  - Placas (fotos del 9/12/2026; tiene más, y pantallas):
+    - **YD-ESP32-S3** de VCC-GND (ESP32-S3-N16R8, dos USB-C: «COM» con chip USB-serie y «USB» nativo). Es la de la
+      sonda. En PlatformIO, `esp32-s3-devkitc-1`. Los GPIO35 a 37 los usa la PSRAM.
+    - **ESP32 DevKit V1** (ESP-WROOM-32, CP2102, micro-USB), la clásica de 30 pines.
+    - **Ideaspark ESP32** (ESP-WROOM-32, CH340) con pantalla TFT y conector de batería. La pantalla ocupa pines.
   - PlatformIO instalado (`pio`); ESPHome, no.
   - **No tiene osciloscopio.**
 

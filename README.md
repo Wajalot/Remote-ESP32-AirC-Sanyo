@@ -23,6 +23,7 @@ al bus de 2 hilos del mando (R1/R2) como **mando secundario**, conviviendo con e
 
 - [CLAUDE.md](CLAUDE.md): contexto técnico y **reglas de seguridad**. Léelo antes de tocar el bus.
 - [docs/hallazgos.md](docs/hallazgos.md): investigación completa, con opciones, manual, medidas, incidente y fuentes.
+- [sonda/](sonda/): programa de PlatformIO para un ESP32-S3 que mide los niveles del bus con el ADC (solo escucha).
 - `manual/paginas/`: las páginas clave del manual de servicio en PNG. El PDF completo no está en el repositorio.
 - `media/fotos/`: el mando por delante y por detrás, la etiqueta de la interior y el polímetro.
 - `media/video/`: vídeo de la etiqueta de la unidad interior.
