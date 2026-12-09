@@ -40,7 +40,10 @@ Proyecto nuevo de Joseba, dado de alta en Flujo Proyectos el 09/12/2026. Esta in
 
 - **Conexiones:**
   - En el mando, conector «RCU TMNL» de 2 pines: el cable blanco va a R1 (1) y el negro a R2 (2).
-  - En la interior, regleta R1/R2, que llega a los pines 1 y 3 del conector RC (azul) de la placa.
+  - En la interior, R1/R2 están en la regleta de bornas de la unidad (8 posiciones, página 190 del PDF), que llegan
+    a los pines 1 y 3 del conector RC (azul) de la placa. **En esa misma regleta están la alimentación de 230 V
+    y la tierra, y U1/U2, que van a la exterior:** se trabaja ahí solo con el aire desconectado en el cuadro.
+  - El bus es el mismo en la pared que en el techo: para el plan principal no hace falta subir a la unidad.
 - **Tensión (medida el 9/12/2026):** de 16,64 a 16,72 V de continua en reposo, igual con la máquina encendida que
   apagada. **El blanco (R1) es el positivo.**
 - **Cableado:** 0,75 mm² apantallado, hasta 500 m. Señal de un bus lento y robusto.
