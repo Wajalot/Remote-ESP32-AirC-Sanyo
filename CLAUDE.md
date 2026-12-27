@@ -34,7 +34,11 @@ Proyecto nuevo de Joseba, dado de alta en Flujo Proyectos el 09/12/2026. Esta in
     - **ESP32 DevKit V1** (ESP-WROOM-32, CP2102, micro-USB), la clásica de 30 pines.
     - **Ideaspark ESP32** (ESP-WROOM-32, CH340) con pantalla TFT y conector de batería. La pantalla ocupa pines.
   - PlatformIO instalado (`pio`); ESPHome, no.
-  - **No tiene osciloscopio.**
+  - **ADALM2000** (desde el 17/12/2026): osciloscopio USB de 2 canales diferenciales, 12 bits, 100 MS/s y **±25 V**,
+    con generador y 16 E/S digitales. Responde en Debian 13 con libm2k 0.9 de Python (firmware v0.27, 27/12/2026).
+    Scopy no está instalado. Su GND va a la tierra del PC por el USB (sin comprobar). Sus E/S digitales son de
+    3,3 V: nunca al bus.
+  - Detalles y precauciones de cada instrumento, y qué componentes hay: la orden `inventario`.
 
 ## El bus R1/R2: lo que sabemos
 
