@@ -83,8 +83,17 @@ Proyecto nuevo de Joseba, dado de alta en Flujo Proyectos el 09/12/2026. Esta in
   - Nunca la punta roja en el agujero «A».
   - En el bus no se usan resistencia, continuidad ni diodo.
 - **No muevas el puente RCU.ADR del mando de pared.** En Sub y sin otro principal, lo más probable es que dé error.
-- **No se transmite nada al bus hasta saber leerlo bien.** Antes de transmitir, consigue un RCS-SH80 de segunda mano
-  como repuesto.
+- **No se transmite nada al bus hasta saber leerlo bien.** No hay mando de repuesto: un RCS-SH80 de segunda mano es
+  demasiado caro (Joseba, 27/12/2026). Si sale uno barato, se compra, pero nada depende de eso. Para transmitir sin
+  repuesto, las seis precauciones son obligatorias:
+  1. El transmisor solo tira del bus hacia abajo, a través de una resistencia, como otro mando. Nunca mete tensión.
+  2. Primero se transmite en la mesa, a la Kiprim, y se comprueba con el ADALM2000 que la señal es igual que la del
+     mando.
+  3. Al principio solo se mandan copias exactas de tramas capturadas del mando (encender, temperatura…). Nada de
+     tramas desconocidas, y nunca códigos de servicio.
+  4. Antes de transmitir, se apuntan todos los ajustes del mando (menú de CL y la llave inglesa).
+  5. Si el bus se cuelga: quitar y dar la corriente en el cuadro, como el 9/12.
+  6. La red de seguridad es el T10 (plan B): encender y apagar sin mando si el de pared se estropeara.
 
 ## Cómo se aborda
 
