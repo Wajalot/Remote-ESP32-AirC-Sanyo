@@ -23,7 +23,11 @@ al bus de 2 hilos del mando (R1/R2) como **mando secundario**, conviviendo con e
 
 - [CLAUDE.md](CLAUDE.md): contexto técnico y **reglas de seguridad**. Léelo antes de tocar el bus.
 - [docs/hallazgos.md](docs/hallazgos.md): investigación completa, con opciones, manual, medidas, incidente y fuentes.
-- [sonda/](sonda/): programa de PlatformIO para un ESP32-S3 que mide los niveles del bus con el ADC (solo escucha).
+- [docs/guia_01_adalm2000_mesa.md](docs/guia_01_adalm2000_mesa.md): guía paso a paso para probar el ADALM2000 en la
+  mesa y montar lo que medirá el bus.
+- [herramientas/](herramientas/): programas de Python (libm2k) para el ADALM2000.
+- [sonda/](sonda/): programa de PlatformIO para medir los niveles con el ADC de un ESP32-S3. Aparcado: el
+  ADALM2000 lo hace mejor.
 - `manual/paginas/`: las páginas clave del manual de servicio en PNG. El PDF completo no está en el repositorio.
 - `media/fotos/`: el mando por delante y por detrás, la etiqueta de la interior y el polímetro.
 - `media/video/`: vídeo de la etiqueta de la unidad interior.

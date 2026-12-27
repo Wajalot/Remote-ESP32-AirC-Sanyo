@@ -1,2 +1,3 @@
 # El manual de servicio completo tiene copyright de Sanyo: no se publica
 manual/*.pdf
+__pycache__/

@@ -36,7 +36,7 @@ Proyecto nuevo de Joseba, dado de alta en Flujo Proyectos el 09/12/2026. Esta in
   - PlatformIO instalado (`pio`); ESPHome, no.
   - **ADALM2000** (desde el 17/12/2026): osciloscopio USB de 2 canales diferenciales, 12 bits, 100 MS/s y **±25 V**,
     con generador y 16 E/S digitales. Responde en Debian 13 con libm2k 0.9 de Python (firmware v0.27, 27/12/2026).
-    Scopy no está instalado. Su GND va a la tierra del PC por el USB (sin comprobar). Sus E/S digitales son de
+    Scopy v2.2.1 está en `~/Apps/Scopy` (AppImage). Su GND va a la tierra del PC por el USB (sin comprobar). Sus E/S digitales son de
     3,3 V: nunca al bus.
   - Detalles y precauciones de cada instrumento, y qué componentes hay: la orden `inventario`.
 
@@ -88,9 +88,16 @@ Proyecto nuevo de Joseba, dado de alta en Flujo Proyectos el 09/12/2026. Esta in
 
 ## Cómo se aborda
 
-- **Niveles de la señal:** con el ADC de un ESP32 y un divisor de resistencias altas (100 kΩ y 15 kΩ, relación de
-  0,13: 16,7 V del bus llegan como unos 2,2 V y el divisor gasta unos 0,15 mA). El programa saca cuántas lecturas
-  caen en cada tensión, y las que más se repiten son los niveles del bus. Así no hace falta osciloscopio.
+- **Niveles y forma de la señal:** con el ADALM2000, canal 1, en el rango de ±25 V.
+  - El 1+ va al bus a través de **33 kΩ en serie**: si algo se cruza, no pasan más de 0,5 mA. Con la entrada de
+    1 MΩ, el ADALM2000 lee un 3 % menos; `herramientas/m2k_mesa.py` mide el factor exacto contra el polímetro y lo
+    guarda en `herramientas/calibracion_m2k.json`.
+  - En el bus solo van el naranja (1+, por la resistencia), el naranja con raya (1−) y un negro (GND). El conector
+    digital, desenchufado, y las puntas que no se usan, tapadas. Nunca le llega tensión de fuera a W1, W2, V+ ni V−.
+  - Los programas del ADALM2000 están en `herramientas/` (libm2k). Apagan sus salidas al arrancar. Scopy tiene que
+    estar cerrado: los dos no pueden usarlo a la vez.
+  - Las guías de montaje paso a paso, en `docs/guia_*.md`.
+  - La sonda con el ADC del ESP32 (`sonda/`) quedó aparcada el 27/12/2026, al llegar el ADALM2000.
 - **Entrada al ESP32 y al analizador:** un transistor NPN que conduce o no según la tensión, como en panasonic-rd-bus.
   Un divisor directo no basta si la señal baja de unos 15 V a unos 8 V y no a 0.
 - **Firmware:** componente propio para ESPHome, integrado con el Home Assistant de Joseba.
