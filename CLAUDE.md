@@ -96,7 +96,9 @@ Proyecto nuevo de Joseba, dado de alta en Flujo Proyectos el 09/12/2026. Esta in
     digital, desenchufado, y las puntas que no se usan, tapadas. Nunca le llega tensión de fuera a W1, W2, V+ ni V−.
   - Los programas del ADALM2000 están en `herramientas/` (libm2k). Apagan sus salidas al arrancar. Scopy tiene que
     estar cerrado: los dos no pueden usarlo a la vez.
-  - Las guías de montaje paso a paso, en `docs/guia_*.md`.
+  - Las guías de montaje paso a paso, en `docs/guia_*.md`. El adaptador de medida es una placa perforada soldada
+    (`docs/adaptador_medida.svg`, generado con `herramientas/dibujo_adaptador.py`): tira hembra para el ADALM2000,
+    la resistencia de 33 kΩ y dos pines macho, BUS+ y BUS−, separados 15 mm.
   - La sonda con el ADC del ESP32 (`sonda/`) quedó aparcada el 27/12/2026, al llegar el ADALM2000.
 - **Entrada al ESP32 y al analizador:** un transistor NPN que conduce o no según la tensión, como en panasonic-rd-bus.
   Un divisor directo no basta si la señal baja de unos 15 V a unos 8 V y no a 0.

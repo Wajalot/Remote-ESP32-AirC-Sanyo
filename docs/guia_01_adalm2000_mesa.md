@@ -1,12 +1,13 @@
 # Guía 1 · El ADALM2000 en la mesa
 
-**Para qué:** antes de acercar el ADALM2000 al bus del aire, comprobamos en la mesa que mide bien y montamos el
-«montaje de medida» que luego irá al bus. **En esta guía no se toca el aire acondicionado.**
+**Para qué:** antes de acercar el ADALM2000 al bus del aire, comprobamos en la mesa que mide bien y soldamos el
+**adaptador de medida**, la placa que luego irá al bus. **En esta guía no se toca el aire acondicionado.**
 
-**Cuánto se tarda:** una hora, sin prisa. Son dos pasos:
+**Cuánto se tarda:** una hora y media, sin prisa. Son tres partes:
 
-- **Paso A:** el ADALM2000 se mide a sí mismo (unos 20 minutos).
-- **Paso B:** la Kiprim hace de bus y el ADALM2000 la mide (unos 30 minutos).
+- **Paso A:** el ADALM2000 se mide a sí mismo, sin placa (unos 15 minutos).
+- **El adaptador:** soldar la placa perforada y comprobarla (unos 45 minutos).
+- **Paso B:** la Kiprim hace de bus y el ADALM2000 la mide a través del adaptador (unos 30 minutos).
 
 **La regla de oro:** un solo cambio cada vez, y se comprueba antes de seguir. Los ✅ te dicen qué tienes que ver. Si
 algo no sale como dice la guía, para y me lo cuentas.
@@ -19,40 +20,37 @@ algo no sale como dice la guía, para y me lo cuentas.
 |---|---|---|
 | ☐ | ADALM2000, su cable USB y su mazo de cables de colores | Es el osciloscopio |
 | ☐ | El PC con este proyecto abierto en VS Code | Para lanzar los programas |
-| ☐ | Una protoboard | Para unir los cables sin soldar |
-| ☐ | Una resistencia de **33 kΩ** | Protege el bus (ver 1.3). Si no tienes, vale una de 22 a 47 kΩ: dime cuál |
+| ☐ | 2 cables dupont **hembra-hembra** | Para el paso A (si no tienes, mira A4) |
+| ☐ | Un trozo de placa perforada de islas, de 14 × 8 agujeros como mínimo | La base del adaptador |
+| ☐ | **1 resistencia de 33 kΩ** | Protege el bus (ver 1.3) |
+| ☐ | Un trozo de tira de pines **hembra** de 3 posiciones | Donde se enchufan los cables del ADALM2000 |
+| ☐ | 2 pines **macho** sueltos, cortados de una tira | Donde se engancha la Kiprim (y luego, el bus) |
+| ☐ | Unos 6 cm de cable fino negro (sirve el de silicona de 24 AWG) | Para unir la masa por detrás |
+| ☐ | Soldador, estaño, alicate de corte y rotulador | Para montar el adaptador |
 | ☐ | La Kiprim DC310S y sus dos cables con pinza de cocodrilo (rojo y negro) | Hace de bus en el paso B |
-| ☐ | 2 cables dupont macho-macho | Para enganchar las pinzas de la Kiprim a la protoboard |
-| ☐ | El polímetro SZ02 con sus puntas | Para comparar con lo que mide el ADALM2000 |
+| ☐ | El polímetro SZ02 con sus puntas, y un cable dupont macho-macho | Para comprobar la placa y comparar medidas |
 | ☐ | El comprobador LCR-MF9 | Para comprobar la resistencia |
 | ☐ | Cinta aislante y tijeras | Para tapar las puntas de los cables que no se usan |
+
+En total, **tres componentes**: la resistencia, el trozo de tira hembra y los dos pines macho. Más el cable negro.
 
 ---
 
 ## 1. Conoce las piezas (cinco minutos de lectura)
 
-### 1.1 La protoboard
+### 1.1 La placa perforada
 
-Es una placa llena de agujeros. Por dentro, algunos agujeros están unidos con tiras de metal.
+Es una placa con agujeros en rejilla, a 2,54 mm. Por una cara (la de abajo) cada agujero tiene una **isla** de cobre
+redonda, **suelta**: no está unida a ninguna otra. Las uniones las hacemos nosotros, por detrás, con estaño, con las
+patas de los componentes o con cable.
 
-```
-              a   b   c   d   e       f   g   h   i   j
-   fila 10    o   o   o   o   o       o   o   o   o   o
-   fila 11    o   o   o   o   o       o   o   o   o   o
-              └───────┬───────┘       └───────┬───────┘
-         estos 5 están unidos        estos 5 están unidos,
-               entre sí              pero NO con los de la izquierda
-```
+> ⚠️ Si tu placa tiene **tiras** de cobre largas, que unen filas enteras, en lugar de islas redondas, dímelo antes de
+> soldar: el dibujo es para placa de islas.
 
-- Las **filas** llevan número (1, 2, 3…) y las **columnas**, letra (a, b, c, d, e y, al otro lado del canal del
-  centro, f, g, h, i, j).
-- **Los cinco agujeros de una fila, de la «a» a la «e», están unidos por dentro.** Lo que pinches en la misma fila
-  queda conectado, como si lo ataras.
-- El canal del centro separa: la «a» de la fila 10 no está unida con la «f» de la fila 10.
-- Las tiras largas de los bordes (marcadas + y −) no se usan en esta guía.
-
-**En resumen: dos cables en la misma fila están conectados; en filas distintas, separados.** En esta guía solo se usa
-el lado izquierdo (columnas «a» a «e»).
+**El truco del espejo:** al dar la vuelta a la placa para soldar, lo que veías a la izquierda queda a la derecha, como
+al girar la página de un libro. Por eso el dibujo trae las dos caras, y la guía nombra los agujeros por su **columna
+(1 a 14) y su fila (A a H)**, que no cambian al darle la vuelta. **Marca con rotulador la esquina A1** en las dos
+caras antes de empezar.
 
 ### 1.2 Los cables del ADALM2000
 
@@ -80,7 +78,7 @@ Los 10 cables del conector pequeño:
 
 Los colores salen de la imagen oficial de Analog Devices
 ([adalm2000-pin-wires.png](https://media.githubusercontent.com/media/analogdevicesinc/system-level/main/docs/tools/m2k/images/adalm2000-pin-wires.png)).
-Las puntas del mazo son macho: se pinchan directamente en la protoboard.
+Las puntas del mazo son macho.
 
 ### 1.3 La resistencia de 33 kΩ
 
@@ -99,9 +97,6 @@ mide cuánto exactamente y lo corrige.
 **Compruébala con el LCR-MF9:** pon sus patas en el zócalo y pulsa el botón. Tiene que marcar entre 31,3 y 34,7 kΩ.
 Si no, no es la buena.
 
-**Prepárala:** dobla las dos patas hacia abajo, en ángulo recto, de forma que las puntas queden a 4 agujeros de
-distancia. Irá de la fila 10 a la fila 14.
-
 ### 1.4 ¿Y el PC enchufado a la red?
 
 En la mesa da igual. La masa del ADALM2000 va a la tierra del enchufe por el USB, pero en este montaje nada más toca
@@ -113,7 +108,8 @@ a batería y desenchufado. Eso lo dirá la guía 2.
 ## 2. Paso A: el ADALM2000 se mide a sí mismo
 
 **La idea:** su generador (el cable amarillo) saca unas tensiones conocidas, y su osciloscopio (el naranja) las mide.
-Si lo que mide coincide con lo que saca, el aparato, el programa y los cables están bien.
+Si lo que mide coincide con lo que saca, el aparato, el programa y los cables están bien. Para esto no hace falta
+placa: basta con unir dos parejas de cables.
 
 **A1.** Si Scopy está abierto, ciérralo. Los programas y Scopy no pueden usar el ADALM2000 a la vez.
 
@@ -122,35 +118,25 @@ Si lo que mide coincide con lo que saca, el aparato, el programa y los cables es
 
 **A3.** Desenchufa del ADALM2000 el conector **grande** del mazo (el de 20 pines). Deja puesto el pequeño.
 
-**A4.** Con cinta aislante, tapa la punta de estos cables, cada uno por separado: el azul, el azul con raya, el rojo,
-el blanco, el amarillo con raya y **uno** de los dos negros.
-✅ Quedan sin tapar solo cuatro: el naranja, el naranja con raya, un negro y el amarillo.
+**A4.** Une las dos parejas con los dupont hembra-hembra:
 
-**A5.** Pincha el **naranja** en el agujero **a10** (columna a, fila 10).
+- **Primer dupont:** en una punta, el **amarillo**; en la otra, el **naranja**.
+- **Segundo dupont:** en una punta, el **negro**; en la otra, el **naranja con raya blanca**.
 
-**A6.** Pincha el **amarillo** en el **b10**.
-✅ El naranja y el amarillo están en la fila 10, así que están unidos.
-
-**A7.** Pincha el **negro** en el **a20**.
-
-**A8.** Pincha el **naranja con raya blanca** en el **b20**.
-✅ Los dos están en la fila 20, así que están unidos.
-
-Así tiene que quedar:
+Si no tienes dupont hembra-hembra: corta de la tira hembra dos trozos de 2 posiciones y, por debajo, une con estaño
+las dos patitas de cada trozo. Cada trozo hace de puente: en uno van amarillo y naranja, y en el otro, negro y naranja
+con raya.
 
 ```
-              a          b          c    d    e
-   fila 10  [naranja] [amarillo]    o    o    o     ← unidos: el generador entra en el osciloscopio
-   fila 11    o          o          o    o    o
-     ...                (filas 11 a 19 vacías)
-   fila 19    o          o          o    o    o
-   fila 20  [negro]   [nar/raya]    o    o    o     ← unidos: la otra pata del osciloscopio, a la masa
+   amarillo (W1) ──[ dupont H-H ]── naranja (1+)                 ← el generador entra en el osciloscopio
+   negro (GND)   ──[ dupont H-H ]── naranja con raya (1−)        ← la otra pata del osciloscopio, a la masa
 ```
 
-**A9.** Repasa:
-✅ Las filas 11 a 19 están vacías y no hay nada más pinchado en la protoboard.
+**A5.** Con cinta aislante, tapa la punta de los cables que quedan sueltos, cada uno por separado: el azul, el azul con
+raya, el rojo, el blanco, el amarillo con raya y el otro negro.
+✅ No queda ninguna punta metálica al aire.
 
-**A10.** Lanza el programa. Tienes dos maneras:
+**A6.** Lanza el programa. Tienes dos maneras:
 
 - Dime «paso A montado» y lo lanzo yo.
 - O, en el terminal de VS Code, desde la carpeta del proyecto:
@@ -159,7 +145,7 @@ Así tiene que quedar:
   python3 herramientas/m2k_autoprueba.py
   ```
 
-**A11.** Tiene que salir algo así (los decimales cambiarán un poco):
+**A7.** Tiene que salir algo así (los decimales cambiarán un poco):
 
 ```
 ADALM2000 encontrado. Calibrando (tarda unos segundos)...
@@ -171,59 +157,115 @@ Salidas apagadas.
 TODO BIEN: el ADALM2000 mide lo que genera. Puedes pasar al paso B.
 ```
 
-✅ Tres BIEN y «TODO BIEN». Si sale algún MAL, mira la tabla del apartado 4.
+✅ Tres BIEN y «TODO BIEN». Si sale algún MAL, mira la tabla del apartado 5.
+
+**A8.** Quita los dos dupont y tapa con cinta la punta del amarillo: en lo que sigue ya no se usa.
 
 ---
 
-## 3. Paso B: la Kiprim hace de bus
+## 3. El adaptador de medida
 
-**La idea:** la Kiprim, a 16,7 V, hace el papel del bus. Montamos el montaje de medida definitivo, con la resistencia,
-y comparamos lo que mide el ADALM2000 con lo que marca el polímetro.
+Es una placa pequeña con tres cosas: una tira hembra donde se enchufan los cables del ADALM2000, la resistencia de
+33 kΩ y dos pines macho donde se engancha la Kiprim, y más adelante el bus. El dibujo tiene las dos caras, con cada
+unión de su color. No hay ningún cruce.
+
+![Adaptador de medida: cara de arriba y cara de abajo](adaptador_medida.svg)
+
+Las tres uniones, o «redes»:
+
+- **Naranja:** del agujero **A2** (el 1+ de la tira hembra) a la pata izquierda de la resistencia, en el **A5**.
+- **Roja:** de la pata derecha de la resistencia, en el **A9**, al pin **BUS+**, en el **A13**.
+- **Negra:** **B2** y **C2** unidos (el 1− y el GND de la tira hembra), y un cable que baja hasta **G2** y va por la
+  fila G hasta el pin **BUS−**, en el **G13**.
+
+**S1.** Corta un trozo de placa de 14 × 8 agujeros como mínimo, o usa una esquina de una placa más grande. Marca con
+rotulador la esquina **A1** por las dos caras.
+
+**S2.** Corta de la tira hembra un trozo de **3 posiciones**. Las tiras hembra se cortan por el centro de una
+posición, que se pierde: corta por la cuarta. Lima el corte si queda rebaba.
+
+**S3.** Pon la tira hembra por la **cara de arriba**, en **A2, B2 y C2**. Dale la vuelta y suelda **solo la del
+medio (B2)**. Mira que la tira esté recta y pegada a la placa; si no, calienta y recolócala. Después suelda **A2** y
+**C2**.
+✅ Tres soldaduras brillantes, en forma de volcán pequeño.
+
+> ⚠️ **A2 y B2 no pueden quedar unidas por el estaño.** A2 es la entrada que mide y B2 es la masa. Mira el hueco
+> entre las dos con buena luz.
+
+**S4.** Une **B2 con C2** con una gota de estaño que cubra las dos islas.
+✅ B2 y C2 unidas; A2 sigue separada.
+
+**S5.** Corta de la tira macho **dos pines sueltos**. Mete cada uno por la cara de arriba, con la parte corta hacia
+abajo: uno en **A13** (BUS+) y otro en **G13** (BUS−). Suéldalos por detrás. Escribe con rotulador, al lado, «+» y
+«−».
+
+**S6.** Comprueba la resistencia con el LCR-MF9 (entre 31,3 y 34,7 kΩ). Dobla sus patas en ángulo recto para que
+entren en **A5** y **A9**, y métela por la cara de arriba, tumbada y pegada a la placa.
+
+**S7.** Por detrás, **dobla la pata que sale por A5** y llévala, pegada a la placa, por encima de A4 y A3, hasta la
+patita de la tira hembra en **A2**. Suéldala en **A5** y en **A2**, y corta lo que sobre.
+✅ La pata hace de pista naranja, de A5 a A2.
+
+**S8.** Por detrás, **dobla la pata que sale por A9** y llévala por encima de A10, A11 y A12 hasta el pin de
+**A13**. Suéldala en **A9** y en **A13**, y corta lo que sobre.
+✅ La pata hace de pista roja, de A9 a A13.
+
+**S9.** El cable negro: pela 3 mm de cada punta. Suelda una punta en **C2**, sobre la soldadura que ya hay. Llévalo
+por detrás, pegado a la placa, bajando por la columna 2 hasta G2 y luego por la fila G hasta **G13**, y suelda ahí la
+otra punta, junto al pin.
+✅ El cable negro va de C2 a G13 y no toca las pistas de la fila A.
+
+**S10.** Compara la placa con el dibujo, cara por cara. Después, **comprueba con el polímetro**. La placa no está
+conectada a nada, así que aquí sí se puede medir resistencia y continuidad. Pon el polímetro en el modo de
+resistencia o continuidad. Para tocar un agujero de la tira hembra, mete en él la punta de un dupont macho y toca la
+otra punta del dupont.
+
+| Entre | Tiene que marcar | Si no |
+|---|---|---|
+| Pin **BUS+** (A13) y pin **BUS−** (G13) | **Nada** (OL, sin pitido) | ⚠️ Hay un corto: no sigas, busca estaño de más |
+| Pin **BUS+** y agujero **1+** (A2) de la tira | Entre 31 y 35 kΩ | Revisa las soldaduras de A2, A5, A9 y A13 |
+| Pin **BUS−** y agujero **GND** (C2) | Pitido, casi 0 Ω | Revisa el cable negro |
+| Pin **BUS−** y agujero **1−** (B2) | Pitido, casi 0 Ω | Revisa la gota de B2 a C2 |
+| Agujero **1+** (A2) y agujero **GND** (C2) | **Nada** (OL, sin pitido) | ⚠️ A2 está unida a la masa: mira el hueco entre A2 y B2 |
+
+✅ Las cinco medidas salen como dice la tabla. El adaptador está listo.
+
+---
+
+## 4. Paso B: la Kiprim hace de bus
+
+**La idea:** la Kiprim, a 16,7 V, hace el papel del bus. Se mide a través del adaptador y se compara lo que marca el
+ADALM2000 con lo que marca el polímetro.
 
 **B1.** Enciende la Kiprim con **la salida apagada (OFF)**. Pon **16,70 V** y el límite de corriente a **0,050 A**,
 desde el panel o con KiBarra, como sueles.
 ✅ La pantalla dice 16,70 V y 0,050 A, y la salida está apagada.
 
-**B2.** Saca el **amarillo** del b10 y tapa su punta con cinta aislante.
-✅ En la fila 10 solo queda el naranja.
+**B2.** Enchufa los cables del ADALM2000 en la tira hembra del adaptador:
 
-**B3.** Pon la **resistencia** de 33 kΩ con una pata en el **b10** y la otra en el **b14**.
-✅ Una pata está en la fila 10, junto al naranja, y la otra en la fila 14.
+- el **naranja** en **A2** (1+);
+- el **naranja con raya blanca** en **B2** (1−);
+- el **negro** en **C2** (GND).
 
-**B4.** Pincha un cable dupont en el **e14** y otro en el **e20**. Sus otras puntas quedan al aire: ahí irán las
-pinzas.
+✅ Son los tres agujeros de la tira, de arriba abajo: naranja, naranja con raya, negro. El amarillo sigue tapado.
 
-**B5.** Conecta los cables de la Kiprim a sus bornes: el rojo en el rojo (+) y el negro en el negro (−). Si tiene un
+**B3.** Conecta los cables de la Kiprim a sus bornes: el rojo en el rojo (+) y el negro en el negro (−). Si tiene un
 tercer borne, verde o con el símbolo de tierra, no se usa.
 
-**B6.** Engancha la **pinza roja** a la punta del dupont del **e14**, y la **pinza negra** a la del **e20**.
-✅ Las dos pinzas no se tocan entre sí ni tocan ningún otro cable.
+**B4.** Engancha la **pinza roja** al pin **BUS+** (A13) y la **pinza negra** al pin **BUS−** (G13).
+✅ Las dos pinzas no se tocan entre sí. Los pines están separados 15 mm justo para eso.
 
-Así tiene que quedar:
+**B5.** Repasa:
 
-```
-              a          b          c    d    e
-   fila 10  [naranja] [resist. ┐]   o    o    o          ← entrada del osciloscopio (1+)
-   fila 11    o       [   |    ]    o    o    o
-   fila 12    o       [   |    ]    o    o    o          ← la resistencia de 33 kΩ, de b10 a b14
-   fila 13    o       [   |    ]    o    o    o
-   fila 14    o       [resist. ┘]   o    o  [dupont]──── pinza ROJA de la Kiprim (+)
-     ...                (filas 15 a 19 vacías)
-   fila 20  [negro]   [nar/raya]    o    o  [dupont]──── pinza NEGRA de la Kiprim (−)
-```
-
-**B7.** Repasa con el dedo, fila a fila:
-
-- ✅ Fila 10: el naranja y una pata de la resistencia. Nada más.
-- ✅ Fila 14: la otra pata de la resistencia y el dupont de la pinza roja. Nada más.
-- ✅ Fila 20: el negro, el naranja con raya y el dupont de la pinza negra.
-- ✅ El amarillo, tapado y fuera de la protoboard.
+- ✅ Naranja en A2, naranja con raya en B2, negro en C2.
+- ✅ Pinza roja en BUS+, pinza negra en BUS−.
+- ✅ El amarillo y los demás cables sueltos, tapados.
 - ✅ La salida de la Kiprim, apagada.
 
-**B8.** Prepara el polímetro: la rueda en **AUTO**, la punta negra en el agujero **COM** y la roja en el **V**.
-**Nunca en el agujero A.**
+**B6.** Prepara el polímetro para medir tensión: la rueda en **AUTO**, la punta negra en el agujero **COM** y la roja
+en el **V**. **Nunca en el agujero A.**
 
-**B9.** Lanza el programa. **Este lo lanzas tú**, porque te va haciendo preguntas. En el terminal de VS Code, desde la
+**B7.** Lanza el programa. **Este lo lanzas tú**, porque te va haciendo preguntas. En el terminal de VS Code, desde la
 carpeta del proyecto:
 
 ```
@@ -243,7 +285,7 @@ Mientras la salida está encendida, mira la pantalla de la Kiprim:
 ✅ La corriente marca 0,000 A, o casi. El montaje gasta unos 16 µA, que no se ven. Si marca más, o si se enciende el
 aviso de límite de corriente (CC), apaga la salida: algo está en corto.
 
-**B10.** Al final sale una tabla como esta:
+**B8.** Al final sale una tabla como esta:
 
 ```
 === Resultado ===
@@ -261,34 +303,34 @@ TODO BIEN: el montaje mide como el polímetro. Está listo para el bus.
 ✅ La columna «Corregido» coincide con el polímetro y sale «TODO BIEN». El factor se guarda solo en
 `herramientas/calibracion_m2k.json`, para la guía 2.
 
-**B11.** Para acabar: apaga la salida de la Kiprim y suelta las dos pinzas de los dupont.
-**No desmontes la protoboard:** la resistencia y los cables naranja, naranja con raya y negro forman el montaje que
-irá al bus. Guárdala tal cual.
+**B9.** Para acabar: apaga la salida de la Kiprim y suelta las dos pinzas. Guarda el adaptador: es el que irá al bus.
 
 ---
 
-## 4. Si algo va mal
+## 5. Si algo va mal
 
 | Lo que pasa | Qué hacer |
 |---|---|
 | «No encuentro el ADALM2000» | Mira que la luz esté encendida y que Scopy esté cerrado. Desenchufa el USB, espera 5 segundos y vuelve a enchufarlo |
-| Paso A: todo mide casi 0 V | El amarillo y el naranja no están en la misma fila, o el negro y el naranja con raya no lo están |
-| Paso A: mide valores raros o que bailan | Algún cable no está pinchado hasta el fondo. Empújalo |
+| Paso A: todo mide casi 0 V | El amarillo y el naranja no están en el mismo dupont, o el negro y el naranja con raya no lo están |
+| Paso A: mide valores raros o que bailan | Alguna punta no está metida hasta el fondo en el dupont. Empújala |
 | Paso B: «¡ALTO! El ADALM2000 ve más de 22 V» | Apaga la salida de la Kiprim. Mira que pusiste 16,70 V y no otra cosa |
-| Paso B: con la salida encendida lee casi 0 | ¿Está la pinza roja en el dupont del e14? ¿Va la resistencia de la fila 10 a la 14? ¿Está la salida encendida de verdad? |
+| Paso B: con la salida encendida lee casi 0 | ¿Están las pinzas en los pines? ¿Está el naranja en A2? ¿Está la salida encendida de verdad? Repite las medidas de S10 |
 | Paso B: el factor sale lejos de 1,03 | La resistencia no es de 33 kΩ. Mídela con el LCR-MF9 y dime cuánto marca |
-| La Kiprim marca corriente o se enciende CC | Algo está en corto. Apaga la salida y repasa el paso B7 |
+| La Kiprim marca corriente o se enciende CC | Algo está en corto. Apaga la salida y repite las medidas de S10 |
 
 En esta guía no puede pasarle nada al aire: no se toca. La Kiprim limita la corriente a 50 mA y la entrada del
-ADALM2000 aguanta 25 V. Lo único que sí podría romperse es una salida del ADALM2000, si le llegara la Kiprim: por eso
-el amarillo sale y se tapa en el paso B.
+ADALM2000 aguanta 25 V. Lo único que sí podría romperse es una salida del ADALM2000 si le llegara la Kiprim: por eso
+el amarillo se tapa después del paso A.
 
 ---
 
-## 5. Después
+## 6. Después
 
-Con los dos pasos en «TODO BIEN» viene la **guía 2: el bus real**. Se conecta este mismo montaje al mando de pared,
-con el aire desconectado en el cuadro, y se captura lo que pasa por el bus en reposo y al pulsar botones.
+Con el paso A, el adaptador y el paso B en «TODO BIEN», viene la **guía 2: el bus real**. Se conecta el adaptador al
+mando de pared, con el aire desconectado en el cuadro, y se captura lo que pasa por el bus en reposo y al pulsar
+botones.
 
-Antes hace falta el **ladrón en Y** para el conector RCU TMNL del mando. Para hacerlo necesito saber la distancia entre
-sus dos pines (mídela con una regla, o mándame una foto de cerca con una regla al lado).
+Antes hace falta el **ladrón en Y** para el conector RCU TMNL del mando, que acabará en los pines BUS+ y BUS− del
+adaptador. Para hacerlo necesito saber la distancia entre los dos pines del conector (mídela con una regla, o mándame
+una foto de cerca con una regla al lado).
