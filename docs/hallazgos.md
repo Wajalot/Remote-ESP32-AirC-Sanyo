@@ -52,6 +52,16 @@ medido. Las fotos están en `../media/` y las páginas del manual en `../manual/
   - Pegatina con las funciones de servicio:
     - CL y la llave durante 4 s: temperaturas de los sensores.
     - SET y la llave durante 4 s: historial de averías.
+- **Placa del mando, sin la pegatina (28/12/2026)** (`media/fotos/mando-placa-cn1.jpg` y `mando-cn1-dupont.jpg`):
+  - El «RCU TMNL» es **CN1**: un JST de 2 pines a **2,5 mm** (tipo XH). Los dupont hembra encajan bien en sus pines.
+  - **Pin 1 a la izquierda y pin 2 a la derecha**, con el mando boca abajo y el conector a la izquierda, como en
+    las fotos. Según el manual, el 1 es R1 (blanco, +) y el 2 es R2 (negro, −).
+  - Justo detrás de CN1 hay cuatro diodos, **D1 a D4**, con pinta de puente rectificador. Si lo son, el mando
+    aguantaría la polaridad al revés. **Sin comprobar: no se cuenta con ello.**
+  - **Q1 (marcado «C4027», en encapsulado DPAK) y R1 («331», 330 Ω, grande)**: con pinta de ser la etapa con la que
+    el mando transmite, tirando del bus hacia abajo a través de 330 Ω. Sin comprobar; servirá para el transmisor.
+  - También hay un zéner (ZD10), un transistor Q5, puntos de prueba TP1 a TP3, el microcontrolador IC1 (QFP), un
+    cristal X1 y un integrado de 8 patas IC4.
 - **La placa interior no se ha visto.** El conector T10 y su puente JP1 están sin confirmar en la placa real.
 
 ## 4. El manual de servicio SM830161
