@@ -54,6 +54,13 @@ def preparar_canal_1(ctx, rango):
 
 
 def capturar(entrada, segundos):
+    """Lecturas tomadas desde ahora mismo.
+
+    El ADALM2000 adquiere sin parar y guarda en una cola; sin vaciarla,
+    getSamples devuelve lecturas de antes (se vio el 28/12/2026: cada medida
+    salía con el valor de la anterior). stopAcquisition vacía la cola.
+    """
+    entrada.stopAcquisition()
     n = int(FRECUENCIA_MUESTREO * segundos)
     return np.asarray(entrada.getSamples(n)[CANAL_1])
 

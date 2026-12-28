@@ -76,17 +76,17 @@ def etiqueta(c, f, espejo, y0, lineas, color, lado):
 
 # ---------------- Cara de arriba ----------------
 y0 = Y_ARRIBA
-placa(False, y0, "1 · Cara de arriba: la de los componentes", "Así la ves al montar. La tira hembra, la resistencia y los pines macho van por este lado.")
-# Tira hembra de 3 en la columna 2, filas A-C
+placa(False, y0, "1 · Cara de arriba: la de los componentes", "Así la ves al montar. La tira de 3 pines, la resistencia y los dos pines sueltos van por este lado.")
+# Tira de 3 pines macho en la columna 2, filas A-C (el mazo del ADALM2000 acaba en hembra)
 x, ya = xy(2, "A", False, y0); _, yc = xy(2, "C", False, y0)
 a(f'<rect x="{x - 13}" y="{ya - 14}" width="26" height="{yc - ya + 28}" rx="3" fill="#222"/>')
 for f in "ABC":
     xx, yy = xy(2, f, False, y0)
-    a(f'<rect x="{xx - 4}" y="{yy - 4}" width="8" height="8" fill="#888"/>')
+    a(f'<rect x="{xx - 3}" y="{yy - 3}" width="6" height="6" fill="#e8c34a"/>')
 etiqueta(2, "A", False, y0, [("1+  · cable naranja", "bold")], NAR, "izq")
 etiqueta(2, "B", False, y0, [("1−  · naranja con raya", "bold")], NEGRO, "izq")
 etiqueta(2, "C", False, y0, [("GND · cable negro", "bold")], NEGRO, "izq")
-caja(xy(2, "C", False, y0)[0] + 18, yc + 50, "tira hembra de 3")
+caja(xy(2, "C", False, y0)[0] + 50, yc + 50, "tira de 3 pines macho")
 # Resistencia de A5 a A9
 x5, y = xy(5, "A", False, y0); x9, _ = xy(9, "A", False, y0)
 a(f'<line x1="{x5}" y1="{y}" x2="{x9}" y2="{y}" stroke="#888" stroke-width="3"/>')
@@ -114,7 +114,7 @@ pista([(2, "B"), (2, "C"), (2, "G"), (13, "G")], NEGRO, True, y0)
 for c, f, color in ((2, "A", NAR), (5, "A", NAR), (9, "A", ROJO), (13, "A", ROJO),
                     (2, "B", NEGRO), (2, "C", NEGRO), (2, "G", NEGRO), (13, "G", NEGRO)):
     soldadura(c, f, True, y0, color)
-etiqueta(2, "A", True, y0, [("1+ (patita de la tira hembra)", "bold")], NAR, "der")
+etiqueta(2, "A", True, y0, [("1+ (patita del pin)", "bold")], NAR, "der")
 etiqueta(2, "B", True, y0, [("1−", "bold")], NEGRO, "der")
 etiqueta(2, "C", True, y0, [("GND  · B2 y C2 unidas", "bold")], NEGRO, "der")
 etiqueta(13, "A", True, y0, [("BUS+", "bold")], ROJO, "izq")

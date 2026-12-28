@@ -37,7 +37,8 @@ Proyecto nuevo de Joseba, dado de alta en Flujo Proyectos el 09/12/2026. Esta in
   - **ADALM2000** (desde el 17/12/2026): osciloscopio USB de 2 canales diferenciales, 12 bits, 100 MS/s y **±25 V**,
     con generador y 16 E/S digitales. Responde en Debian 13 con libm2k 0.9 de Python (firmware v0.27, 27/12/2026).
     Scopy v2.2.1 está en `~/Apps/Scopy` (AppImage). Su GND va a la tierra del PC por el USB (sin comprobar). Sus E/S digitales son de
-    3,3 V: nunca al bus.
+    3,3 V: nunca al bus. Autoprueba superada el 28/12/2026; en el rango de ±25 V lee unos −0,07 V de desfase en
+    0 y en negativo.
   - Detalles y precauciones de cada instrumento, y qué componentes hay: la orden `inventario`.
 
 ## El bus R1/R2: lo que sabemos
@@ -106,7 +107,8 @@ Proyecto nuevo de Joseba, dado de alta en Flujo Proyectos el 09/12/2026. Esta in
   - Los programas del ADALM2000 están en `herramientas/` (libm2k). Apagan sus salidas al arrancar. Scopy tiene que
     estar cerrado: los dos no pueden usarlo a la vez.
   - Las guías de montaje paso a paso, en `docs/guia_*.md`. El adaptador de medida es una placa perforada soldada
-    (`docs/adaptador_medida.svg`, generado con `herramientas/dibujo_adaptador.py`): tira hembra para el ADALM2000,
+    (`docs/adaptador_medida.svg`, generado con `herramientas/dibujo_adaptador.py`): tira de 3 pines macho para el ADALM2000
+    (las puntas de su mazo son hembra),
     la resistencia de 33 kΩ y dos pines macho, BUS+ y BUS−, separados 15 mm.
   - La sonda con el ADC del ESP32 (`sonda/`) quedó aparcada el 27/12/2026, al llegar el ADALM2000.
 - **Entrada al ESP32 y al analizador:** un transistor NPN que conduce o no según la tensión, como en panasonic-rd-bus.

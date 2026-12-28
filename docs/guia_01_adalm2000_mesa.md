@@ -20,19 +20,20 @@ algo no sale como dice la guía, para y me lo cuentas.
 |---|---|---|
 | ☐ | ADALM2000, su cable USB y su mazo de cables de colores | Es el osciloscopio |
 | ☐ | El PC con este proyecto abierto en VS Code | Para lanzar los programas |
-| ☐ | 2 cables dupont **hembra-hembra** | Para el paso A (si no tienes, mira A4) |
+| ☐ | 2 cables dupont **macho-macho** | Para el paso A |
 | ☐ | Un trozo de placa perforada de islas, de 14 × 8 agujeros como mínimo | La base del adaptador |
 | ☐ | **1 resistencia de 33 kΩ** | Protege el bus (ver 1.3) |
-| ☐ | Un trozo de tira de pines **hembra** de 3 posiciones | Donde se enchufan los cables del ADALM2000 |
+| ☐ | Un trozo de tira de pines **macho** de 3 | Donde se enchufan los cables del ADALM2000, que acaban en hembra |
 | ☐ | 2 pines **macho** sueltos, cortados de una tira | Donde se engancha la Kiprim (y luego, el bus) |
 | ☐ | Unos 6 cm de cable fino negro (sirve el de silicona de 24 AWG) | Para unir la masa por detrás |
 | ☐ | Soldador, estaño, alicate de corte y rotulador | Para montar el adaptador |
 | ☐ | La Kiprim DC310S y sus dos cables con pinza de cocodrilo (rojo y negro) | Hace de bus en el paso B |
-| ☐ | El polímetro SZ02 con sus puntas, y un cable dupont macho-macho | Para comprobar la placa y comparar medidas |
+| ☐ | El polímetro SZ02 con sus puntas | Para comprobar la placa y comparar medidas |
 | ☐ | El comprobador LCR-MF9 | Para comprobar la resistencia |
 | ☐ | Cinta aislante y tijeras | Para tapar las puntas de los cables que no se usan |
 
-En total, **tres componentes**: la resistencia, el trozo de tira hembra y los dos pines macho. Más el cable negro.
+En total, **tres componentes**: la resistencia, el trozo de tira macho de 3 y los dos pines macho sueltos. Más el cable
+negro.
 
 ---
 
@@ -78,7 +79,7 @@ Los 10 cables del conector pequeño:
 
 Los colores salen de la imagen oficial de Analog Devices
 ([adalm2000-pin-wires.png](https://media.githubusercontent.com/media/analogdevicesinc/system-level/main/docs/tools/m2k/images/adalm2000-pin-wires.png)).
-Las puntas del mazo son macho.
+Las puntas del mazo son **hembra**: se enchufan en pines macho.
 
 ### 1.3 La resistencia de 33 kΩ
 
@@ -118,18 +119,14 @@ placa: basta con unir dos parejas de cables.
 
 **A3.** Desenchufa del ADALM2000 el conector **grande** del mazo (el de 20 pines). Deja puesto el pequeño.
 
-**A4.** Une las dos parejas con los dupont hembra-hembra:
+**A4.** Une las dos parejas con los dupont macho-macho:
 
 - **Primer dupont:** en una punta, el **amarillo**; en la otra, el **naranja**.
 - **Segundo dupont:** en una punta, el **negro**; en la otra, el **naranja con raya blanca**.
 
-Si no tienes dupont hembra-hembra: corta de la tira hembra dos trozos de 2 posiciones y, por debajo, une con estaño
-las dos patitas de cada trozo. Cada trozo hace de puente: en uno van amarillo y naranja, y en el otro, negro y naranja
-con raya.
-
 ```
-   amarillo (W1) ──[ dupont H-H ]── naranja (1+)                 ← el generador entra en el osciloscopio
-   negro (GND)   ──[ dupont H-H ]── naranja con raya (1−)        ← la otra pata del osciloscopio, a la masa
+   amarillo (W1) ──[ dupont M-M ]── naranja (1+)                 ← el generador entra en el osciloscopio
+   negro (GND)   ──[ dupont M-M ]── naranja con raya (1−)        ← la otra pata del osciloscopio, a la masa
 ```
 
 **A5.** Con cinta aislante, tapa la punta de los cables que quedan sueltos, cada uno por separado: el azul, el azul con
@@ -165,7 +162,7 @@ TODO BIEN: el ADALM2000 mide lo que genera. Puedes pasar al paso B.
 
 ## 3. El adaptador de medida
 
-Es una placa pequeña con tres cosas: una tira hembra donde se enchufan los cables del ADALM2000, la resistencia de
+Es una placa pequeña con tres cosas: una tira de 3 pines macho donde se enchufan los cables del ADALM2000, la resistencia de
 33 kΩ y dos pines macho donde se engancha la Kiprim, y más adelante el bus. El dibujo tiene las dos caras, con cada
 unión de su color. No hay ningún cruce.
 
@@ -173,18 +170,18 @@ unión de su color. No hay ningún cruce.
 
 Las tres uniones, o «redes»:
 
-- **Naranja:** del agujero **A2** (el 1+ de la tira hembra) a la pata izquierda de la resistencia, en el **A5**.
+- **Naranja:** del agujero **A2** (el pin 1+ de la tira) a la pata izquierda de la resistencia, en el **A5**.
 - **Roja:** de la pata derecha de la resistencia, en el **A9**, al pin **BUS+**, en el **A13**.
-- **Negra:** **B2** y **C2** unidos (el 1− y el GND de la tira hembra), y un cable que baja hasta **G2** y va por la
+- **Negra:** **B2** y **C2** unidos (los pines 1− y GND de la tira), y un cable que baja hasta **G2** y va por la
   fila G hasta el pin **BUS−**, en el **G13**.
 
 **S1.** Corta un trozo de placa de 14 × 8 agujeros como mínimo, o usa una esquina de una placa más grande. Marca con
 rotulador la esquina **A1** por las dos caras.
 
-**S2.** Corta de la tira hembra un trozo de **3 posiciones**. Las tiras hembra se cortan por el centro de una
-posición, que se pierde: corta por la cuarta. Lima el corte si queda rebaba.
+**S2.** Corta de la tira macho un trozo de **3 pines**: se parte con los dedos o con el alicate, por el plástico
+entre dos pines.
 
-**S3.** Pon la tira hembra por la **cara de arriba**, en **A2, B2 y C2**. Dale la vuelta y suelda **solo la del
+**S3.** Mete la tira de 3 pines por la **cara de arriba**, con la parte corta hacia abajo, en **A2, B2 y C2**. Dale la vuelta y suelda **solo la del
 medio (B2)**. Mira que la tira esté recta y pegada a la placa; si no, calienta y recolócala. Después suelda **A2** y
 **C2**.
 ✅ Tres soldaduras brillantes, en forma de volcán pequeño.
@@ -203,7 +200,7 @@ abajo: uno en **A13** (BUS+) y otro en **G13** (BUS−). Suéldalos por detrás.
 entren en **A5** y **A9**, y métela por la cara de arriba, tumbada y pegada a la placa.
 
 **S7.** Por detrás, **dobla la pata que sale por A5** y llévala, pegada a la placa, por encima de A4 y A3, hasta la
-patita de la tira hembra en **A2**. Suéldala en **A5** y en **A2**, y corta lo que sobre.
+patita del pin **A2** de la tira. Suéldala en **A5** y en **A2**, y corta lo que sobre.
 ✅ La pata hace de pista naranja, de A5 a A2.
 
 **S8.** Por detrás, **dobla la pata que sale por A9** y llévala por encima de A10, A11 y A12 hasta el pin de
@@ -217,16 +214,15 @@ otra punta, junto al pin.
 
 **S10.** Compara la placa con el dibujo, cara por cara. Después, **comprueba con el polímetro**. La placa no está
 conectada a nada, así que aquí sí se puede medir resistencia y continuidad. Pon el polímetro en el modo de
-resistencia o continuidad. Para tocar un agujero de la tira hembra, mete en él la punta de un dupont macho y toca la
-otra punta del dupont.
+resistencia o continuidad, y toca los pines por la cara de arriba.
 
 | Entre | Tiene que marcar | Si no |
 |---|---|---|
 | Pin **BUS+** (A13) y pin **BUS−** (G13) | **Nada** (OL, sin pitido) | ⚠️ Hay un corto: no sigas, busca estaño de más |
-| Pin **BUS+** y agujero **1+** (A2) de la tira | Entre 31 y 35 kΩ | Revisa las soldaduras de A2, A5, A9 y A13 |
-| Pin **BUS−** y agujero **GND** (C2) | Pitido, casi 0 Ω | Revisa el cable negro |
-| Pin **BUS−** y agujero **1−** (B2) | Pitido, casi 0 Ω | Revisa la gota de B2 a C2 |
-| Agujero **1+** (A2) y agujero **GND** (C2) | **Nada** (OL, sin pitido) | ⚠️ A2 está unida a la masa: mira el hueco entre A2 y B2 |
+| Pin **BUS+** y pin **1+** (A2) de la tira | Entre 31 y 35 kΩ | Revisa las soldaduras de A2, A5, A9 y A13 |
+| Pin **BUS−** y pin **GND** (C2) | Pitido, casi 0 Ω | Revisa el cable negro |
+| Pin **BUS−** y pin **1−** (B2) | Pitido, casi 0 Ω | Revisa la gota de B2 a C2 |
+| Pin **1+** (A2) y pin **GND** (C2) | **Nada** (OL, sin pitido) | ⚠️ A2 está unida a la masa: mira el hueco entre A2 y B2 |
 
 ✅ Las cinco medidas salen como dice la tabla. El adaptador está listo.
 
@@ -241,7 +237,7 @@ ADALM2000 con lo que marca el polímetro.
 desde el panel o con KiBarra, como sueles.
 ✅ La pantalla dice 16,70 V y 0,050 A, y la salida está apagada.
 
-**B2.** Enchufa los cables del ADALM2000 en la tira hembra del adaptador:
+**B2.** Enchufa los cables del ADALM2000 en los pines de la tira de 3 del adaptador:
 
 - el **naranja** en **A2** (1+);
 - el **naranja con raya blanca** en **B2** (1−);
