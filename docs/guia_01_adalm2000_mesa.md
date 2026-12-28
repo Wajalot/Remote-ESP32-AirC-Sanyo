@@ -275,29 +275,29 @@ El programa te irá pidiendo esto, por orden:
    - Toca con la punta roja del polímetro el metal del borne rojo de la Kiprim, y con la negra el del negro.
    - Escribe el número que marca (por ejemplo, 16,71) y pulsa Intro.
 3. Lo mismo, a 8,00 V.
-4. Que apagues la salida y pulses Intro.
+4. Al final te dirá que ya puedes apagar la salida. Con la salida recién apagada no se mide: la Kiprim tarda en
+   descargarse y la lectura iría bajando poco a poco.
 
 Mientras la salida está encendida, mira la pantalla de la Kiprim:
 ✅ La corriente marca 0,000 A, o casi. El montaje gasta unos 16 µA, que no se ven. Si marca más, o si se enciende el
 aviso de límite de corriente (CC), apaga la salida: algo está en corto.
 
-**B8.** Al final sale una tabla como esta:
+**B8.** Al final sale una tabla como esta. Es la de tu prueba del 28/12/2026:
 
 ```
 === Resultado ===
- Polímetro   ADALM2000   Corregido
-     0,00 V      0,002 V      0,002 V
-    16,71 V     16,180 V     16,710 V
-     8,01 V      7,756 V      8,010 V
-     0,00 V      0,001 V      0,001 V
+ Polímetro   ADALM2000   Corregido  Diferencia
+     0,00 V     -0,083 V     -0,004 V       -4 mV
+    16,67 V     16,247 V     16,666 V       -4 mV
+     8,00 V      7,764 V      8,007 V        8 mV
 
-Factor de corrección: 1,0328 (con 33 kΩ se esperaba más o menos 1,033)
+Tensión real = 1,0208 × lectura + 0,081 V
 ...
 TODO BIEN: el montaje mide como el polímetro. Está listo para el bus.
 ```
 
-✅ La columna «Corregido» coincide con el polímetro y sale «TODO BIEN». El factor se guarda solo en
-`herramientas/calibracion_m2k.json`, para la guía 2.
+✅ La columna «Corregido» coincide con el polímetro y sale «TODO BIEN». La corrección (el factor y el
+desplazamiento) se guarda sola en `herramientas/calibracion_m2k.json`, para la guía 2.
 
 **B9.** Para acabar: apaga la salida de la Kiprim y suelta las dos pinzas. Guarda el adaptador: es el que irá al bus.
 

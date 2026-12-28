@@ -100,8 +100,9 @@ Proyecto nuevo de Joseba, dado de alta en Flujo Proyectos el 09/12/2026. Esta in
 
 - **Niveles y forma de la señal:** con el ADALM2000, canal 1, en el rango de ±25 V.
   - El 1+ va al bus a través de **33 kΩ en serie**: si algo se cruza, no pasan más de 0,5 mA. Con la entrada de
-    1 MΩ, el ADALM2000 lee un 3 % menos; `herramientas/m2k_mesa.py` mide el factor exacto contra el polímetro y lo
-    guarda en `herramientas/calibracion_m2k.json`.
+    1 MΩ, el ADALM2000 lee un 2–3 % menos. `herramientas/m2k_mesa.py` mide la corrección contra el polímetro y la
+    guarda en `herramientas/calibracion_m2k.json` (28/12/2026: real = 1,0208 × lectura + 0,081 V, a ±8 mV).
+  - Con la salida de la Kiprim recién apagada no se mide: no descarga su salida y la lectura baja poco a poco.
   - En el bus solo van el naranja (1+, por la resistencia), el naranja con raya (1−) y un negro (GND). El conector
     digital, desenchufado, y las puntas que no se usan, tapadas. Nunca le llega tensión de fuera a W1, W2, V+ ni V−.
   - Los programas del ADALM2000 están en `herramientas/` (libm2k). Apagan sus salidas al arrancar. Scopy tiene que

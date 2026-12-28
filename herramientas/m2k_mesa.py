@@ -13,6 +13,7 @@ El programa va diciendo qué hacer en cada momento. Empieza con la salida de la
 Kiprim APAGADA.
 
 Uso:  python3 herramientas/m2k_mesa.py [--resistencia 33000]
+      python3 herramientas/m2k_mesa.py --recalcular   (rehace el ajuste con los puntos guardados)
 """
 
 import argparse
@@ -22,6 +23,7 @@ from datetime import datetime
 from pathlib import Path
 
 import libm2k
+import numpy as np
 
 from m2k_comun import abrir, capturar, cerrar, coma, preparar_canal_1, resumen
 
@@ -57,8 +59,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--resistencia", type=float, default=33000,
                         help="la resistencia en serie, en ohmios (33000 por defecto)")
+    parser.add_argument("--recalcular", action="store_true",
+                        help="rehace el ajuste con los puntos ya guardados, sin usar el ADALM2000")
     args = parser.parse_args()
-    esperado = (IMPEDANCIA_ENTRADA + args.resistencia) / IMPEDANCIA_ENTRADA
+    if args.recalcular:
+        return recalcular()
 
     ctx = abrir()
     puntos = []
@@ -83,39 +88,58 @@ def main():
             puntos.append({"polimetro": p, **r})
 
         print()
-        input("4) APAGA la salida de la Kiprim (OFF) y pulsa Intro... ")
-        r = medir(entrada)
-        print(f"   Con la salida apagada: {linea(r)}")
-        puntos.append({"polimetro": 0.0, **r})
+        print("4) Ya puedes APAGAR la salida de la Kiprim (OFF).")
+        print("   (No se mide con la salida recién apagada: la Kiprim tarda en descargarse y la lectura baja poco a poco.)")
     finally:
         cerrar(ctx)
 
-    con_tension = [p for p in puntos if p["polimetro"] > 1]
-    factor = sum(p["polimetro"] * p["media"] for p in con_tension) / sum(p["media"] ** 2 for p in con_tension)
-    desfase = max(abs(p["media"]) for p in puntos if p["polimetro"] == 0)
+    return resultado(puntos, args.resistencia)
+
+
+def ajustar(puntos):
+    """Recta tensión real = factor × lectura + desplazamiento, por mínimos cuadrados."""
+    lecturas = np.array([p["media"] for p in puntos])
+    reales = np.array([p["polimetro"] for p in puntos])
+    factor, desplazamiento = np.polyfit(lecturas, reales, 1)
+    return float(factor), float(desplazamiento)
+
+
+def resultado(puntos, resistencia, fecha=None):
+    esperado = (IMPEDANCIA_ENTRADA + resistencia) / IMPEDANCIA_ENTRADA
+    factor, desplazamiento = ajustar(puntos)
+    corregir = lambda m: factor * m + desplazamiento
+    error = max(abs(corregir(p["media"]) - p["polimetro"]) for p in puntos)
     ruido = max(p["ruido"] for p in puntos)
 
     print("\n=== Resultado ===")
-    print(f"{'Polímetro':>10}  {'ADALM2000':>10}  {'Corregido':>10}")
+    print(f"{'Polímetro':>10}  {'ADALM2000':>10}  {'Corregido':>10}  {'Diferencia':>10}")
     for p in puntos:
-        print(f"{coma(p['polimetro'], 2):>9} V  {coma(p['media']):>9} V  {coma(p['media'] * factor):>9} V")
-    print(f"\nFactor de corrección: {coma(factor, 4)} (con {coma(args.resistencia / 1000, 0)} kΩ se esperaba"
-          f" más o menos {coma(esperado, 3)})")
-    print(f"Con la salida apagada lee como mucho {coma(desfase * 1000, 0)} mV; ruido de hasta"
-          f" {coma(ruido * 1000, 1)} mV.")
+        c = corregir(p["media"])
+        print(f"{coma(p['polimetro'], 2):>9} V  {coma(p['media']):>9} V  {coma(c):>9} V"
+              f"  {coma((c - p['polimetro']) * 1000, 0):>7} mV")
+    print(f"\nTensión real = {coma(factor, 4)} × lectura {'+' if desplazamiento >= 0 else '−'}"
+          f" {coma(abs(desplazamiento), 3)} V")
+    print(f"  · Factor {coma(factor, 4)}: con {coma(resistencia / 1000, 0)} kΩ se esperaba más o menos {coma(esperado, 3)}.")
+    print(f"  · Desplazamiento {coma(desplazamiento * 1000, 0)} mV: lo que el ADALM2000 se desvía del cero.")
+    print(f"  · Diferencia máxima con el polímetro, ya corregida: {coma(error * 1000, 0)} mV."
+          f" Ruido de hasta {coma(ruido * 1000, 1)} mV.")
 
     avisos = []
     if not 0.95 * esperado < factor < 1.05 * esperado:
         avisos.append("el factor se aleja más de un 5 % de lo esperado: ¿es la resistencia la que toca?")
-    if desfase > 0.1:
-        avisos.append("con la salida apagada no lee casi 0: ¿está bien el cable negro?")
+    if abs(desplazamiento) > 0.15:
+        avisos.append("con 0 V lee más de 0,15 V: ¿está bien el cable negro?")
+    if error > 0.05:
+        avisos.append("las medidas no caen en una recta: repite la prueba")
     if ruido > 0.05:
-        avisos.append("hay mucho ruido: revisa que todo esté bien pinchado")
+        avisos.append("la tensión se movía mientras medía: revisa las conexiones y repite")
 
     FICHERO.write_text(json.dumps({
-        "fecha": datetime.now().isoformat(timespec="seconds"),
-        "resistencia_serie_ohm": args.resistencia,
+        "fecha": fecha or datetime.now().isoformat(timespec="seconds"),
+        "resistencia_serie_ohm": resistencia,
+        "formula": "tension_real = factor * lectura + desplazamiento",
         "factor": factor,
+        "desplazamiento": desplazamiento,
         "puntos": puntos,
     }, indent=2, ensure_ascii=False) + "\n")
     print(f"Guardado en {FICHERO}")
@@ -128,6 +152,17 @@ def main():
         return 1
     print("TODO BIEN: el montaje mide como el polímetro. Está listo para el bus.")
     return 0
+
+
+def recalcular():
+    """Rehace el ajuste con los puntos guardados, sin los que se midieron mientras la tensión se movía."""
+    datos = json.loads(FICHERO.read_text())
+    buenos = [p for p in datos["puntos"] if p["ruido"] <= 0.05]
+    for p in datos["puntos"]:
+        if p not in buenos:
+            print(f"Se descarta el punto del polímetro {coma(p['polimetro'], 2)} V: la tensión se movía"
+                  f" (de {coma(p['minimo'])} a {coma(p['maximo'])} V).")
+    return resultado(buenos, datos["resistencia_serie_ohm"], datos["fecha"])
 
 
 if __name__ == "__main__":
