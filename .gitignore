@@ -1,3 +1,5 @@
 # El manual de servicio completo tiene copyright de Sanyo: no se publica
 manual/*.pdf
 __pycache__/
+# Las capturas del bus pesan: van a Nextcloud (o aquí, sin subir)
+capturas/

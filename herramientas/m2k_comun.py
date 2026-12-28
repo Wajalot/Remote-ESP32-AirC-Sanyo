@@ -41,12 +41,12 @@ def cerrar(ctx):
         libm2k.contextClose(ctx)
 
 
-def preparar_canal_1(ctx, rango):
+def preparar_canal_1(ctx, rango, frecuencia=FRECUENCIA_MUESTREO):
     """Canal 1 (cables naranja y naranja con raya blanca), sin disparo."""
     entrada = ctx.getAnalogIn()
     entrada.enableChannel(CANAL_1, True)
     entrada.enableChannel(1, False)
-    entrada.setSampleRate(FRECUENCIA_MUESTREO)
+    entrada.setSampleRate(frecuencia)
     entrada.setRange(libm2k.ANALOG_IN_CHANNEL_1, rango)
     entrada.getTrigger().setAnalogMode(CANAL_1, libm2k.ALWAYS)
     entrada.getSamples(1000)  # la primera captura se tira
@@ -61,7 +61,7 @@ def capturar(entrada, segundos):
     salía con el valor de la anterior). stopAcquisition vacía la cola.
     """
     entrada.stopAcquisition()
-    n = int(FRECUENCIA_MUESTREO * segundos)
+    n = int(entrada.getSampleRate() * segundos)
     return np.asarray(entrada.getSamples(n)[CANAL_1])
 
 

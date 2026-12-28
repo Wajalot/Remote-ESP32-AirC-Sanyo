@@ -25,7 +25,10 @@ al bus de 2 hilos del mando (R1/R2) como **mando secundario**, conviviendo con e
 - [docs/hallazgos.md](docs/hallazgos.md): investigación completa, con opciones, manual, medidas, incidente y fuentes.
 - [docs/guia_01_adalm2000_mesa.md](docs/guia_01_adalm2000_mesa.md): guía paso a paso para probar el ADALM2000 en la
   mesa y montar lo que medirá el bus.
-- [herramientas/](herramientas/): programas de Python (libm2k) para el ADALM2000.
+- [herramientas/](herramientas/): programas de Python (libm2k) para el ADALM2000. `m2k_bus.py` graba el bus y
+  resume lo que ve: niveles, portadora, ráfagas y tramas. Los `dibujo_*.py` generan los dibujos de las placas.
+- [docs/ladron_en_y.svg](docs/ladron_en_y.svg): el ladrón en Y, que reparte el bus entre el mando y el
+  adaptador de medida (la guía 2, por escribir).
 - [sonda/](sonda/): programa de PlatformIO para medir los niveles con el ADC de un ESP32-S3. Aparcado: el
   ADALM2000 lo hace mejor.
 - `manual/paginas/`: las páginas clave del manual de servicio en PNG. El PDF completo no está en el repositorio.

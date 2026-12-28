@@ -77,8 +77,10 @@ Proyecto nuevo de Joseba, dado de alta en Flujo Proyectos el 09/12/2026. Esta in
 - **Nada toca el bus real sin pasar antes por la mesa.** La Kiprim simula el bus a 15–17 V, con el límite de
   corriente bajo (unos 50 mA).
 - **El analizador lógico aguanta unos 5 V como mucho:** nunca va directo al bus.
-- **Masa:** el GND del ESP32 o del analizador va al cable negro (R2). Usa el portátil a batería y desenchufado, o una
-  batería USB, para no meter la tierra del PC en el bus.
+- **Masa:** el GND del ESP32 o del analizador va al cable negro (R2). Lo que se conecte tiene que ir a batería y
+  desenchufado, para no meter la tierra de casa en el bus. **Joseba no tiene portátil ni Raspberry Pi**, y el PC
+  está en la otra punta de la casa: para el ADALM2000, la tablet Android (Lenovo Tab P12) con Scopy 1.4.1 por
+  OTG, por probar en la mesa (28/12/2026). El ESP32, con una batería USB.
 - **Polímetro SZ02:**
   - Mide tensión en voltios solo en AUTO. Los modos manuales «DC» y «AC» son de milivoltios.
   - Nunca la punta roja en el agujero «A».
